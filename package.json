@@ -2,29 +2,36 @@
     "name": "@harshalkatakiya/http-status",
     "version": "1.0.3",
     "type": "module",
-    "description": "A comprehensive collection of HTTP status codes and their standard phrases.",
+    "description": "A comprehensive collection of HTTP status codes and their standard phrases, aligned with the IANA registry and RFC 9110.",
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",
+    "sideEffects": false,
     "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
         "./codes": {
-            "import": "./dist/codes/index.js",
-            "types": "./dist/codes/index.d.ts"
+            "types": "./dist/codes/index.d.ts",
+            "import": "./dist/codes/index.js"
         },
         "./phrases": {
-            "import": "./dist/phrases/index.js",
-            "types": "./dist/phrases/index.d.ts"
+            "types": "./dist/phrases/index.d.ts",
+            "import": "./dist/phrases/index.js"
         },
-        ".": {
-            "import": "./dist/index.js",
-            "types": "./dist/index.d.ts"
-        }
+        "./package.json": "./package.json"
     },
     "scripts": {
         "build": "tsc",
         "watch": "tsc --watch",
-        "release": "tsc && npm version patch && npm publish --access public --tag latest"
+        "type-check": "tsc --noEmit",
+        "prepublishOnly": "tsc",
+        "release": "npm run release:patch",
+        "release:patch": "npm whoami && tsc && npm version patch && npm publish --access public --tag latest",
+        "release:minor": "npm whoami && tsc && npm version minor && npm publish --access public --tag latest",
+        "release:major": "npm whoami && tsc && npm version major && npm publish --access public --tag latest",
+        "publish:current": "npm whoami && npm publish --access public --tag latest"
     },
-    "dependencies": {},
     "devDependencies": {
         "typescript": "^5.9.3"
     },
@@ -52,6 +59,15 @@
         "url": "https://github.com/Harshalkatakiya"
     },
     "keywords": [
+        "http",
+        "http-status",
+        "http-status-codes",
+        "status-codes",
+        "status-phrases",
+        "reason-phrase",
+        "rfc9110",
+        "iana",
+        "typescript",
         "HTTP Status Codes",
         "HTTP Status Phrases",
         "HTTP Status Messages",
