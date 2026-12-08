@@ -122,7 +122,19 @@ The package exports two main objects: `Codes` and `Phrases`. Both objects share 
 | `BAD_GATEWAY`           | 502  | Bad Gateway           |
 | `SERVICE_UNAVAILABLE`   | 503  | Service Unavailable   |
 
-_Note: This is not an exhaustive list. The package includes many more standard and non-standard status codes._
+_Note: This is not an exhaustive list. The package includes every code in the [IANA HTTP Status Code Registry](https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml), plus a few common non-standard codes._
+
+### RFC 9110 Names
+
+[RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) renamed some status codes. Both the old and the new keys are exported and have the same code:
+
+| Old Key                           | New Key (RFC 9110)      | Code | New Phrase            |
+| --------------------------------- | ----------------------- | ---- | --------------------- |
+| `MOVED_TEMPORARILY`               | `FOUND`                 | 302  | Found                 |
+| `REQUEST_TOO_LONG`                | `CONTENT_TOO_LARGE`     | 413  | Content Too Large     |
+| `REQUEST_URI_TOO_LONG`            | `URI_TOO_LONG`          | 414  | URI Too Long          |
+| `REQUESTED_RANGE_NOT_SATISFIABLE` | `RANGE_NOT_SATISFIABLE` | 416  | Range Not Satisfiable |
+| `UNPROCESSABLE_ENTITY`            | `UNPROCESSABLE_CONTENT` | 422  | Unprocessable Content |
 
 ## License
 
